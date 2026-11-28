@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "keeporganizedai": {
+        "type": "local",
+        "command": [
+          "<absolute-path-to-node>",
+          "<absolute-path-to-mcp-checkout>/dist/index.js"
+        ],
+        "environment": {
+          "NODE_ENV": "development",
+          "KEEPORGANIZEDAI_EXTENSION_ID": "<your-extension-id>"
+        }
+      }
+    }
+  }
+}

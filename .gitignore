@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.env.local
+.env.development
+docs/
+
+opencode.json
+opencode.json
