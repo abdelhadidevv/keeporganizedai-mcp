@@ -112,10 +112,10 @@ The browser smoke requires a Linux Chromium build supporting `--load-extension`.
 
 Pushing to `main` does **not** publish to npm. Releases are triggered by a pushed `v<version>` tag:
 
-1. In the GitHub repository, add an **Actions repository secret** named `NPM_TOKEN` containing an npm automation token with publish access to `@keeporganizedai`. Automation tokens bypass the interactive 2FA prompt. Never commit the token.
+1. The npm package uses **trusted publishing** (OIDC): npm is configured for owner `abdelhadidevv`, repository `keeporganizedai-mcp`, workflow file `publish.yml`. No `NPM_TOKEN` secret is needed; the workflow requests `id-token: write` and exchanges a short-lived GitHub token with npm. npm requires one successful publish from this workflow to validate the configuration, so the first release after setup must go through CI.
 2. Verify locally first: `npm ci`, `npm test`, `node scripts/sync-protocol.mjs --check`, and the extension checks above. The protocol check needs the sibling extension checkout and is therefore not run in CI.
 3. Bump the version (`npm version patch` / `minor` / `major` updates `package.json` and `package-lock.json` and creates the matching `v<version>` tag). Never reuse an already published version.
-4. Push the commit and the tag: `git push && git push origin v<version>`. `.github/workflows/publish.yml` checks that the tag matches the package version, installs, tests, and publishes with `--access public --tag latest`. A failed run does not publish; fix the cause and push a corrected tag.
+4. Push the commit and the tag: `git push && git push origin v<version>`. `.github/workflows/publish.yml` checks that the tag matches the package version, installs, upgrades npm to 11.x for trusted publishing, tests, and publishes with `--access public --tag latest --provenance`. If npm rejects the OIDC exchange, confirm the workflow filename, owner, and repository are exactly as configured on npmjs.com.
 
 ### Try it with Inspector
 
